@@ -28,54 +28,54 @@
                     </StackPanel>
                 </Grid>
             </TabItem>
-            <TabItem Header="Paramter">
+            <TabItem Header="Parameter">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Parameters.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Parameters.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Comment, Mode=OneWay}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock, UpdateSourceTrigger=PropertyChanged}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit, Mode=OneWay}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min, Mode=OneWay}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max, Mode=OneWay}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
             <TabItem Header="Input">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Inputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Inputs.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Comment, Mode=OneWay}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock, UpdateSourceTrigger=PropertyChanged}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit, Mode=OneWay}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min, Mode=OneWay}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max, Mode=OneWay}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
             <TabItem Header="Output">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Outputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Outputs.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Comment, Mode=OneWay}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock, UpdateSourceTrigger=PropertyChanged}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit, Mode=OneWay}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min, Mode=OneWay}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max, Mode=OneWay}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
             <TabItem Header="Derivative">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Derivatives.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Derivatives.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Comment, Mode=OneWay}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock, UpdateSourceTrigger=PropertyChanged}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit, Mode=OneWay}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min, Mode=OneWay}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max, Mode=OneWay}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

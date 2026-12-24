@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -22,7 +23,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                 var header = exchfile.Header;
                 foreach (var comment in header.Comments) writer.WriteLine(comment);
                 writer.WriteLine("");
-                writer.WriteLine($"{header.UnitNumber} {header.TypeName}! [UnitNumber TypeName]");
+                writer.WriteLine(FormattableString.Invariant($"{header.UnitNumber} {toSingleLine(header.TypeName)}! [UnitNumber TypeName]"));
                 writer.WriteLine("");
 
                 // INPUTS
@@ -34,7 +35,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                 writeVariableSet(writer, exchfile.Outputs, "OUTPUTS");
                 //writer.WriteLine("");
 
-                File.WriteAllText(fname, writer.ToString(), ExchangeFileEncoding.Ansi);
+                ExchangeFileEncoding.WriteAllText(fname, writer.ToString());
             }
         }
 
@@ -85,15 +86,25 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
         {
             writer.WriteLine(name);
 
-            writer.WriteLine(vals.NumberOfVariables);
+            writer.WriteLine(vals.NumberOfVariables.ToString(CultureInfo.InvariantCulture));
 
             foreach (var val in vals.Variables)
             {
                 string equ;
                 if (!string.IsNullOrEmpty(val.Comment)) equ = $"{val.Equation}!{val.Comment}";
                 else equ = $"{val.Equation}";
-                writer.WriteLine($"{equ}|{val.Name}!{val.ConnectionStatus}");
+                writer.WriteLine($"{toSingleLine(equ)}|{toSingleLine(val.Name)}!{val.ConnectionStatus}");
             }
+        }
+
+        /// <summary>
+        /// Replace the line breaks with a space. (an item must be written in one line, otherwise it is read as two items.)
+        /// </summary>
+        /// <param name="text">Text</param>
+        /// <returns>Text without line breaks (empty string if the text is null)</returns>
+        private static string toSingleLine(string text)
+        {
+            return (text ?? "").Replace("\r\n", " ").Replace('\r', ' ').Replace('\n', ' ');
         }
 
         /// <summary>

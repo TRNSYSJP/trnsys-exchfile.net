@@ -20,4 +20,6 @@ jobs:
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - run: dotnet test ${{ matrix.solution }}.slnx -c Release
+      # "dotnet test" does not build the viewer.
+      - run: dotnet build ${{ matrix.solution }}.slnx -c Release -warnaserror
+      - run: dotnet test ${{ matrix.solution }}.slnx -c Release --no-build

@@ -1,18 +1,9 @@
-﻿using EquationViewer.ViewModels;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System;
+using System.ComponentModel;
+using System.IO;
 using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+
+using EquationViewer.ViewModels;
 
 namespace EquationViewer
 {
@@ -21,20 +12,32 @@ namespace EquationViewer
     /// </summary>
     public partial class MainWindow : Window
     {
+        private readonly MainWindowViewModel viewModel;
 
-        MainWindowViewModel viewModel;
-
-        public MainWindow()
+        public MainWindow(MainWindowViewModel viewModel)
         {
             InitializeComponent();
 
-            string[] cmds;
-            cmds = System.Environment.GetCommandLineArgs();
-            string fname = cmds[1];
-
-
-            this.viewModel = new MainWindowViewModel(fname);
+            this.viewModel = viewModel;
             this.DataContext = viewModel;
+        }
+
+        /// <summary>
+        /// Save the Exchange File when the window is closed. (the Simulation Studio reads it after the plug-in exits.)
+        /// </summary>
+        /// <param name="sender"></param>
+        /// <param name="e"></param>
+        private void Window_Closing(object sender, CancelEventArgs e)
+        {
+            try
+            {
+                this.viewModel.Save();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+            {
+                var message = "保存できませんでした。保存せずに閉じますか？" + Environment.NewLine + ex.Message;
+                e.Cancel = MessageBox.Show(message, this.Title, MessageBoxButton.YesNo, MessageBoxImage.Error) != MessageBoxResult.Yes;
+            }
         }
     }
 }

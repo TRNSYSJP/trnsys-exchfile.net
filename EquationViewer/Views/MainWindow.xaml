@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EquationViewer"
         mc:Ignorable="d"
-        Title="Equation Viewer" Height="362" Width="490">
+        Title="Equation Viewer" Height="362" Width="490" Closing="Window_Closing">
     <Grid>
         <TabControl Margin="10,10,10,12" RenderTransformOrigin="0.5,0.5">
             <TabItem Header="Type" >
@@ -26,22 +26,22 @@
             </TabItem>
             <TabItem Header="Input">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Inputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Inputs.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Name}" Header="Variable Name"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ConnectionStatus}" Header="Connection" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Name, UpdateSourceTrigger=PropertyChanged}" Header="Variable Name"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ConnectionStatus, Mode=OneWay}" Header="Connection" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>
             </TabItem>
             <TabItem Header="Output">
                 <Grid Background="#FFE5E5E5">
-                    <DataGrid ItemsSource="{Binding ExchangeFile.Outputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Outputs.Variables}" Margin="10" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False">
                         <DataGrid.Columns>
-                            <DataGridTextColumn Binding="{Binding Path=Name}" Header="Variable Name"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Equation}" Header="Equation"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Comment"></DataGridTextColumn>
-                            <DataGridTextColumn Binding="{Binding Path=ConnectionStatus}" Header="Connection" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Name, UpdateSourceTrigger=PropertyChanged}" Header="Variable Name"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Equation, UpdateSourceTrigger=PropertyChanged}" Header="Equation"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Comment, UpdateSourceTrigger=PropertyChanged}" Header="Comment"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ConnectionStatus, Mode=OneWay}" Header="Connection" IsReadOnly="True"></DataGridTextColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

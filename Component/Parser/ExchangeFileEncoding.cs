@@ -1,4 +1,5 @@
-﻿using System.Text;
+﻿using System.IO;
+using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -27,6 +28,31 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
             // 0: システムの ANSI コードページ
             return Encoding.GetEncoding(0);
+        }
+
+        /// <summary>
+        /// システムの ANSI コードページでファイルに書く
+        /// </summary>
+        /// <remarks>
+        /// ANSI コードページで表せない文字は、黙って '?' などに変えずに例外にする。
+        /// ファイルを開く前にすべて変換するので、例外になっても元のファイルは残る。
+        /// </remarks>
+        /// <param name="fname">File name</param>
+        /// <param name="text">Text</param>
+        public static void WriteAllText(string fname, string text)
+        {
+            var encoding = Encoding.GetEncoding(Ansi.CodePage, EncoderFallback.ExceptionFallback, DecoderFallback.ReplacementFallback);
+            byte[] bytes;
+            try
+            {
+                bytes = encoding.GetBytes(text);
+            }
+            catch (EncoderFallbackException ex)
+            {
+                var chars = ex.CharUnknownHigh != '\0' ? $"{ex.CharUnknownHigh}{ex.CharUnknownLow}" : ex.CharUnknown.ToString();
+                throw new InvalidDataException($"The character '{chars}' can not be written in the ANSI code page of the system ({Ansi.CodePage}).", ex);
+            }
+            File.WriteAllBytes(fname, bytes);
         }
     }
 }

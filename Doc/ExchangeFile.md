@@ -231,4 +231,4 @@ and(DAYTIME,lt(Troom,20))!On if the room is cold in the daytime|HEATER!Connected
 
 - 前に空白がある `!` を含むパスと、`!` で始まるパスは、区切りと見分けられないので使えません。
 - コメント（`COMMENTS`）の末尾の空行は、セクションの間の空行と見分けられないので残りません。
-- `EXTERNAL_FILES` のパスと `SPECIAL_CARDS` の値に改行を入れて保存すると、1 つの項目が 2 行に分かれます。改行を取り除いてから設定してください。
+- `COMMENTS` 以外の値に改行を入れて保存すると、改行は空白に変わります（1 つの項目は 1 行に書く必要があるため）。

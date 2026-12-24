@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -15,8 +15,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             ExchangeFile exchangeFile = new ExchangeFile();
             exchangeFile.Filename = fname;
 
-            //DateTime startDt = DateTime.Now;
-
             // Reading the text file into a string list.
             var strings = loadRawData(fname);
 
@@ -28,12 +26,12 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
             // the comment is free text and may contain the section names,
             // so the COMMENTS section continues until the last "OUTPUTS" (the OUTPUTS section is always at the end of the file).
-            var lastOutputs = strings.FindLastIndex(s => s.Trim().ToUpper() == "OUTPUTS");
+            var lastOutputs = strings.FindLastIndex(s => s.Trim().ToUpperInvariant() == "OUTPUTS");
 
             for (int i = 0; i < strings.Count; i++)
             {
                 var curLine = strings[i];
-                var str = curLine.Trim().ToUpper();
+                var str = curLine.Trim().ToUpperInvariant();
 
                 if (section.SectionType == EnumSection.COMMENTS && i < lastOutputs)
                 {
@@ -80,7 +78,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
                     // the str has comment only.
                     // (a line whose value is empty also begins with '!', so this is only for the header.)
-                    if (sec.SectionType == EnumSection.Header && str.StartsWith("!"))
+                    if (sec.SectionType == EnumSection.Header && str.StartsWith('!'))
                     {
                         sec.RawData.Add(new RawDatum(null, str.Trim()));
                         continue;
@@ -118,8 +116,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                     case EnumSection.Header:
 
                         var header = new Header();
-                        //exchangeFile.VariableSets.Add(header);
-                        exchangeFile.Header = header;
                         foreach(var raw in sec.RawData)
                         {
                             // comment
@@ -131,15 +127,14 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                                 // Type No, Unit No and Type name
                                 // (the type name is the rest of the value, it may contain spaces or be empty)
                                 string[] strs = raw.Val.Split(' ', 3, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-                                if (strs.Length < 2 || !int.TryParse(strs[0], out int typeNumber) || !int.TryParse(strs[1], out int unitNumber))
+                                if (strs.Length < 2 || !tryParse(strs[0], out int typeNumber) || !tryParse(strs[1], out int unitNumber))
                                     throw new InvalidDataException($"Can not parse the raw string({raw.Val}!{raw.Comment})");
                                 header.TypeNumber   = typeNumber;
                                 header.UnitNumber   = unitNumber;
                                 header.TypeName     = strs.Length > 2 ? strs[2] : "";
+                                exchangeFile.Header = header;
                             }
                         }
-
-                        exchangeFile.Header = header;
                         break;
 
                     case EnumSection.INPUTS:
@@ -184,11 +179,15 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             }
 
 
-            //DateTime endDt = DateTime.Now;
-            //var total = endDt - startDt;
-
-            //Debug.WriteLine($"Processing Time : {total}");
-
+            // All of the sections are necessary to save the file.
+            requireSection(exchangeFile.Header, "header line, \"[TypeNumber UnitNumber TypeName]\"");
+            requireSection(exchangeFile.Inputs, nameof(EnumSection.INPUTS));
+            requireSection(exchangeFile.Parameters, nameof(EnumSection.PARAMETERS));
+            requireSection(exchangeFile.Derivatives, nameof(EnumSection.DERIVATIVES));
+            requireSection(exchangeFile.ExternalFiles, nameof(EnumSection.EXTERNAL_FILES));
+            requireSection(exchangeFile.SpecialCards, nameof(EnumSection.SPECIAL_CARDS));
+            requireSection(exchangeFile.Comments, nameof(EnumSection.COMMENTS));
+            requireSection(exchangeFile.Outputs, nameof(EnumSection.OUTPUTS));
 
             return exchangeFile;
         }
@@ -231,6 +230,37 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         }
 
         /// <summary>
+        /// Throw an exception if the section is not found.
+        /// </summary>
+        /// <param name="section">Section</param>
+        /// <param name="name">Name for the message</param>
+        private static void requireSection(object section, string name)
+        {
+            if (section == null) throw new InvalidDataException($"This is not an Exchange File of a component, or it is broken. ({name} is not found.)");
+        }
+
+        /// <summary>
+        /// Convert the text to an integer, regardless of the regional settings of Windows.
+        /// </summary>
+        private static bool tryParse(string text, out int number)
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out number);
+        }
+
+        /// <summary>
+        /// Get the number at the specified line of the section. (number of cycles, variables, etc.)
+        /// </summary>
+        /// <param name="sec">Section</param>
+        /// <param name="index">Index of the line</param>
+        /// <returns>Number</returns>
+        private static int parseCount(Section sec, int index)
+        {
+            if (index >= sec.RawData.Count) throw new InvalidDataException($"The {sec.SectionType} section is broken. (The number of the items is not found.)");
+            if (!tryParse(sec.RawData[index].Val, out int count) || count < 0) throw new InvalidDataException($"The {sec.SectionType} section is broken. Can not parse the number of the items ({sec.RawData[index].Val})");
+            return count;
+        }
+
+        /// <summary>
         /// Initializing StringSet instance with the Section data.
         /// </summary>
         /// <param name="sec"></param>
@@ -238,7 +268,8 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         private static void parseStringSet(Section sec, StringSet strset)
         {
             // number of ext files, special cards or comments.
-            var num = int.Parse(sec.RawData[0].Val);
+            // (only checked, because the Simulation Studio writes the number of the comments less than the actual lines.)
+            parseCount(sec, 0);
 
             // adding the comment block to the StringSet.
             for (int i = 1; i < sec.RawData.Count; i++)
@@ -256,33 +287,29 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         {
 
             //[Number of cycles]
-            var cycles = int.Parse(sec.RawData[0].Val);
+            var cycles = parseCount(sec, 0);
 
             //[CycleRepetition FirstVar LastVar]
             for (int i = 1; i <= cycles; i++)
             {
-                string[] strs = sec.RawData[i].Val.Trim().Split(' ');
-                var cycle = new Cycle();
-                cycle.CycleRepetition = int.Parse(strs[0]);
-                cycle.FirstVar = int.Parse(strs[1]);
-                cycle.LastVar = int.Parse(strs[2]);
-                valset.Cycles.Add(cycle);
+                if (i >= sec.RawData.Count) throw new InvalidDataException($"The {sec.SectionType} section is broken. (The number of cycles is {cycles}, but there are only {i - 1}.)");
+
+                string[] strs = sec.RawData[i].Val.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+                if (strs.Length != 3 || !tryParse(strs[0], out int repetition) || !tryParse(strs[1], out int first) || !tryParse(strs[2], out int last))
+                    throw new InvalidDataException($"The {sec.SectionType} section is broken. Can not parse the cycle ({sec.RawData[i].Val})");
+                valset.Cycles.Add(new Cycle { CycleRepetition = repetition, FirstVar = first, LastVar = last });
             }
 
             // [Number of variables]
             int index = 1 + cycles;
-            int nvals = int.Parse(sec.RawData[index].Val);
+            parseCount(sec, index);
             index++;
             for (int i = index; i < sec.RawData.Count; i++)
             {
-                var variable = new Variable(sec.RawData[i].Val.Trim(), sec.RawData[i].Comment);
-
-                string[] strs = sec.RawData[i].Comment.Trim().Split('|');
-                variable.Comment = strs[0].Trim();
-                variable.Unit = strs[1].Trim();
-                variable.Min = strs[2].Trim();
-                variable.Max = strs[3].Trim();
-                valset.Variables.Add(variable);
+                // "value ! name|unit|min|max"
+                var raw = sec.RawData[i];
+                if (raw.Comment == null || raw.Comment.Split('|').Length < 4) throw new InvalidDataException($"The {sec.SectionType} section is broken. Can not parse the variable ({raw})");
+                valset.Variables.Add(new Variable(raw.Val.Trim(), raw.Comment));
             }
         }
         /// <summary>

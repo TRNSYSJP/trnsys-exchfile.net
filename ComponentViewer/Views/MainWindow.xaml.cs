@@ -1,21 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+using System.ComponentModel;
 using System.IO;
+using System.Windows;
 
-using Qcd.TRNSYS.Studio.PlugIn;
 using ComponentViewer.ViewModels;
 
 namespace ComponentViewer
@@ -25,38 +12,32 @@ namespace ComponentViewer
     /// </summary>
     public partial class MainWindow : Window
     {
-        MainWindowViewModel viewModel;
+        private readonly MainWindowViewModel viewModel;
 
-        public MainWindow()
+        public MainWindow(MainWindowViewModel viewModel)
         {
             InitializeComponent();
 
-            string[] cmds;
-
-
-            cmds = System.Environment.GetCommandLineArgs();
-            if(cmds.Length < 2) {
-                var msg = "コマンドラインでExchangeファイルを指定して下さい。" + Environment.NewLine +
-                    "The exchange file must be specified on the command line.";
-                throw new FileNotFoundException(msg); 
-            }
-
-            string fname = cmds[1];
-            this.viewModel = new MainWindowViewModel(fname);
+            this.viewModel = viewModel;
             this.DataContext = viewModel;
-
-
-
         }
 
         /// <summary>
-        /// Closing the the window
+        /// Save the Exchange File when the window is closed. (the Simulation Studio reads it after the plug-in exits.)
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        private void Window_Closing(object sender, CancelEventArgs e)
         {
-            this.viewModel.Save();
+            try
+            {
+                this.viewModel.Save();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidDataException)
+            {
+                var message = "保存できませんでした。保存せずに閉じますか？" + Environment.NewLine + ex.Message;
+                e.Cancel = MessageBox.Show(message, this.Title, MessageBoxButton.YesNo, MessageBoxImage.Error) != MessageBoxResult.Yes;
+            }
         }
     }
 }

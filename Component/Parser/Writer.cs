@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -26,7 +27,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 var header = exchfile.Header;
                 foreach (var comment in header.Comments) writer.WriteLine(comment);
                 writer.WriteLine("");
-                writer.WriteLine($"{header.TypeNumber} {header.UnitNumber} {header.TypeName} ! [TypeNumber UnitNumber TypeName]");
+                writer.WriteLine(FormattableString.Invariant($"{header.TypeNumber} {header.UnitNumber} {toSingleLine(header.TypeName)} ! [TypeNumber UnitNumber TypeName]"));
                 writer.WriteLine("");
 
                 // INPUTS
@@ -56,7 +57,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 writeVariableSet(writer, exchfile.Outputs, "OUTPUTS");
                 //writer.WriteLine("");
 
-                File.WriteAllText(fname, writer.ToString(), ExchangeFileEncoding.Ansi);
+                ExchangeFileEncoding.WriteAllText(fname, writer.ToString());
             }
         }
 
@@ -72,19 +73,19 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             writer.WriteLine(name);
 
             // strings
-            writer.WriteLine(strs.NumberOfStrings);
+            writer.WriteLine(strs.NumberOfStrings.ToString(CultureInfo.InvariantCulture));
             foreach (var val in strs.StringVariables)
             {
                 // Write "path ! question" as same as the Simulation Studio.
                 // (the spaces on both sides of the separator are necessary, because the path may contain '!'.)
-                var path = (val.Value ?? "").TrimEnd();
+                var path = toSingleLine(val.Value).TrimEnd();
 
                 // If the path contains "***", write only the part from "***". (the value itself is not changed.)
                 if (path.Contains("***")) path = path.Substring(path.IndexOf("***", StringComparison.Ordinal));
 
-                var question = val.CommentBlock ?? "";
+                var question = toSingleLine(val.CommentBlock);
                 if (path != "" && question == "" && !path.Contains('!')) writer.WriteLine(path);
-                else if (question == "" || question.StartsWith(" ")) writer.WriteLine($"{path,-9} !{question}");
+                else if (question == "" || question.StartsWith(' ')) writer.WriteLine($"{path,-9} !{question}");
                 else writer.WriteLine($"{path,-9} ! {question}");
             }
             writer.WriteLine("");
@@ -103,14 +104,17 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             writer.WriteLine(name);
 
             // strings
-            writer.WriteLine(strs.NumberOfStrings);
+            writer.WriteLine(strs.NumberOfStrings.ToString(CultureInfo.InvariantCulture));
             foreach (var val in strs.StringVariables)
             {
+                var card = toSingleLine(val.Value);
+                var comment = toSingleLine(val.CommentBlock);
+
                 // Only value exists.
-                if (string.IsNullOrWhiteSpace(val.Value) == false && !val.Value.Contains('!') && string.IsNullOrEmpty(val.CommentBlock)) writer.WriteLine(val.Value);
+                if (!string.IsNullOrWhiteSpace(card) && !card.Contains('!') && comment == "") writer.WriteLine(card);
                 // both of value and comment exists. (the separator is necessary even if the value is empty or contains '!'.)
                 // Note that '!' outside the double quotes in the value is read as the separator. (the Simulation Studio does the same.)
-                else writer.WriteLine(concatenate(val.Value, val.CommentBlock));
+                else writer.WriteLine(concatenate(card, comment));
             }
             writer.WriteLine("");
         }
@@ -140,7 +144,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             writer.WriteLine(name);
 
             // strings (the Simulation Studio drops the last line if the number of lines is less than the actual lines.)
-            writer.WriteLine(lines.Count);
+            writer.WriteLine(lines.Count.ToString(CultureInfo.InvariantCulture));
             foreach (var line in lines) writer.WriteLine(line);
             writer.WriteLine("");
         }
@@ -170,9 +174,19 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             writer.WriteLine(str);
             foreach (var val in vals.Variables)
             {
-                str = concatenate(val.ValueBlock, val.CommentBlock);
+                str = concatenate(toSingleLine(val.ValueBlock), toSingleLine(val.CommentBlock));
                 writer.WriteLine(str);
             }
+        }
+
+        /// <summary>
+        /// Replace the line breaks with a space. (an item must be written in one line, otherwise it is read as two items.)
+        /// </summary>
+        /// <param name="text">Text</param>
+        /// <returns>Text without line breaks (empty string if the text is null)</returns>
+        private static string toSingleLine(string text)
+        {
+            return (text ?? "").Replace("\r\n", " ").Replace('\r', ' ').Replace('\n', ' ');
         }
 
         /// <summary>
@@ -185,7 +199,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <returns></returns>
         private static string concatenate(int num1, int num2, int num3, string text)
         {
-            var str = $"{num1} {num2} {num3}";
+            var str = FormattableString.Invariant($"{num1} {num2} {num3}");
             str = string.Format("{0,-10}! {1}", str, text);
             return str;
         }
@@ -198,7 +212,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <returns></returns>
         private static string concatenate(int num, string text)
         {
-            var str = string.Format("{0,-9} ! {1}", num, text.Trim());
+            var str = string.Format(CultureInfo.InvariantCulture, "{0,-9} ! {1}", num, text.Trim());
             return str;
         }
 
@@ -210,7 +224,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <returns></returns>
         private static string concatenate(double num, string text)
         {
-            var str = string.Format("{0,-9} ! {1}", num, text.Trim());
+            var str = string.Format(CultureInfo.InvariantCulture, "{0,-9} ! {1}", num, text.Trim());
             return str;
         }
 

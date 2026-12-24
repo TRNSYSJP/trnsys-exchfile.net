@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -24,7 +25,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 
             foreach (var curLine in strings)
             {
-                var str = curLine.Trim().ToUpper();
+                var str = curLine.Trim().ToUpperInvariant();
 
                 if (str == "INPUTS" || str == "OUTPUTS")
                 {
@@ -50,7 +51,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 
                     // the str has comment only.
                     // (a variable whose equation is empty also begins with '!', so this is only for the header.)
-                    if (sec.SectionType == EnumSection.Header && str.StartsWith("!"))
+                    if (sec.SectionType == EnumSection.Header && str.StartsWith('!'))
                     {
                         sec.RawData.Add(new RawDatum(null, null, str.Trim()));
                         continue;
@@ -96,8 +97,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                     case EnumSection.Header:
 
                         var header = new Header();
-                        //exchangeFile.VariableSets.Add(header);
-                        exchangeFile.Header = header;
                         foreach (var raw in sec.RawData)
                         {
                             // comment
@@ -113,14 +112,13 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                                 // Unit No and Type name
                                 // (the type name is the rest of the value, it may contain spaces or be empty)
                                 string[] strs = raw.VariableName.Split(' ', 2, StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
-                                if (strs.Length < 1 || !int.TryParse(strs[0], out int unitNumber))
+                                if (strs.Length < 1 || !tryParse(strs[0], out int unitNumber))
                                     throw new InvalidDataException($"Can not parse the raw string({raw.VariableName}!{raw.Comment})");
                                 header.UnitNumber = unitNumber;
                                 header.TypeName = strs.Length > 1 ? strs[1] : "";
+                                exchangeFile.Header = header;
                             }
                         }
-
-                        exchangeFile.Header = header;
                         break;
 
                     case EnumSection.INPUTS:
@@ -138,16 +136,30 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                 }
             }
 
-
-
-
-
-
-
-
-
+            // All of the sections are necessary to save the file.
+            requireSection(exchangeFile.Header, "header line, \"[UnitNumber TypeName]\"");
+            requireSection(exchangeFile.Inputs, nameof(EnumSection.INPUTS));
+            requireSection(exchangeFile.Outputs, nameof(EnumSection.OUTPUTS));
 
             return exchangeFile;
+        }
+
+        /// <summary>
+        /// Throw an exception if the section is not found.
+        /// </summary>
+        /// <param name="section">Section</param>
+        /// <param name="name">Name for the message</param>
+        private static void requireSection(object section, string name)
+        {
+            if (section == null) throw new InvalidDataException($"This is not an Exchange File of an equation, or it is broken. ({name} is not found.)");
+        }
+
+        /// <summary>
+        /// Convert the text to an integer, regardless of the regional settings of Windows.
+        /// </summary>
+        private static bool tryParse(string text, out int number)
+        {
+            return int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out number);
         }
 
         /// <summary>
@@ -183,6 +195,10 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
         /// <param name="valset">VariableSet</param>
         private static void parseVariableSet(Section sec, VariableSet valset)
         {
+            // number of variables
+            if (sec.RawData.Count == 0) throw new InvalidDataException($"The {sec.SectionType} section is broken. (The number of variables is not found.)");
+            var count = sec.RawData[0].Equation ?? sec.RawData[0].VariableName;
+            if (!tryParse(count, out _)) throw new InvalidDataException($"The {sec.SectionType} section is broken. Can not parse the number of variables ({count})");
 
             for (int i = 1; i < sec.RawData.Count; i++)
             {
@@ -203,8 +219,9 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 
                 // connection status
                 EnumConnectionStatus status;
-                if (sec.RawData[i].Comment.Trim().ToUpper() == "CONNECTED") status = EnumConnectionStatus.Connected;
-                else if (sec.RawData[i].Comment.Trim().ToUpper() == "NOTCONNECTED") status = EnumConnectionStatus.NotConnected;
+                var statusText = sec.RawData[i].Comment.Trim().ToUpperInvariant();
+                if (statusText == "CONNECTED") status = EnumConnectionStatus.Connected;
+                else if (statusText == "NOTCONNECTED") status = EnumConnectionStatus.NotConnected;
                 else throw new InvalidDataException($"Can not parse connection status string({sec.RawData[i].Comment})");
 
 

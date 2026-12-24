@@ -46,7 +46,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn
 
         public override string ToString()
         {
-            return this.Val + this.Comment;
+            return this.Comment == null ? this.Val : $"{this.Val}!{this.Comment}";
         }
     }
 }

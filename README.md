@@ -18,6 +18,7 @@ TRNSYS 18 の Simulation Studio がプラグインとの間でやり取りする
 | `EquationViewer` | Equation 用のプラグインのサンプル（WPF） |
 | `Doc` | [Exchange File の書式](Doc/ExchangeFile.md) |
 | `Samples` | Exchange File の例（架空のコンポーネント） |
+| `Tests` | 自動テスト |
 
 ## 必要なもの
 
@@ -33,6 +34,8 @@ TRNSYS 18 の Simulation Studio がプラグインとの間でやり取りする
 dotnet build ComponentViewer.slnx -c Release
 dotnet build EquationViewer.slnx -c Release
 ```
+
+テストは、`dotnet test ComponentViewer.slnx` と `dotnet test EquationViewer.slnx` で実行します。
 
 ## 使い方
 
@@ -83,13 +86,19 @@ ComponentViewer.exe <Exchange File>
 EquationViewer.exe <Exchange File>
 ```
 
-どちらも、**指定したファイルを上書きします**。`Samples` のファイルを試すときは、コピーを使ってください。ComponentViewer は、値の変更の例として、最初の Input が数値なら 3.14 に変えます（Input が 1 つもないファイルは開けません）。
+どちらも、ウィンドウを閉じるときに、**指定したファイルを上書きします**。`Samples` のファイルを試すときは、コピーを使ってください。ComponentViewer は、値の変更の例として、最初の Input が数値なら 3.14 に変えます。
 
 ## 文字コードと改行
 
 Exchange File は、Simulation Studio に合わせて、システムの ANSI コードページ（日本語の Windows では Shift-JIS）で読み書きします。
 
 保存するときの改行は、Simulation Studio と同じ CR+LF です。改行が LF に変換されたファイルも読めます。
+
+ANSI コードページで表せない文字があると、保存のときに `InvalidDataException` になります。このとき、元のファイルは変わりません。
+
+## 数値
+
+数値は、Windows の地域設定に関係なく、小数点を `.` として読み書きします。
 
 ## 改良の提案
 

@@ -1,17 +1,11 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
+
 using Qcd.TRNSYS.Studio.PlugIn.Equation;
-using System;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace EquationViewer.ViewModels
 {
-    class MainWindowViewModel : ObservableObject
+    public class MainWindowViewModel : ObservableObject
     {
-        private ExchangeFile exchFile;
         /// <summary>
         /// Constructor
         /// </summary>
@@ -19,55 +13,20 @@ namespace EquationViewer.ViewModels
         public MainWindowViewModel(string fname)
         {
             // Exchange File を解析する
-            this.exchFile = Parser.Parse(fname);
-
-
-            //// Input1の既定値を変更する
-            //if (exchFile.Inputs.Variables[0].IsNumeric()) exchFile.Inputs.Variables[0].Value = 3.14;
-
-            // Exchange File 更新してSimulation Studioへ返す
-            //Writer.Save(exchFile, fname);
-
-
-
-            var retfname = System.IO.Path.GetFileNameWithoutExtension(fname) + "_ret.txt";
-            retfname = System.IO.Path.GetDirectoryName(fname) + @"\" + retfname;
-
-# if (DEBUG)
-            try
-            {
-                Writer.Save(exchFile, retfname);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.Message);
-                throw;
-            }
-#endif
+            this.ExchangeFile = Parser.Parse(fname);
         }
 
         /// <summary>
         /// Exchange File
         /// </summary>
-        public ExchangeFile ExchangeFile
-        {
-            get { return this.exchFile; }
-        }
+        public ExchangeFile ExchangeFile { get; }
 
         /// <summary>
-        /// Save the ExchangeFile 
+        /// Exchange File を更新して Simulation Studio へ返す
         /// </summary>
         public void Save()
         {
-            try
-            {
-                Writer.Save(exchFile, this.ExchangeFile.Filename);
-            }
-            catch (Exception ex)
-            {
-                Debug.WriteLine(ex.Message);
-                throw;
-            }
+            Writer.Save(this.ExchangeFile, this.ExchangeFile.Filename);
         }
     }
 }

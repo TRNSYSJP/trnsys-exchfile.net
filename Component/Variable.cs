@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 
@@ -16,8 +17,8 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <param name="str">Commnet block</param>
         public Variable(double val, string str)
         {
-            this.valueBlock = val.ToString(); // save the value as a text.
-            this.commentBlock = str;
+            this.valueBlock = val.ToString(CultureInfo.InvariantCulture); // save the value as a text.
+            this.CommentBlock = str;
         }
 
         /// <summary>
@@ -28,8 +29,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         public Variable(string val, string str)
         {
             this.valueBlock = val;
-            //if (double.TryParse(val, out double ret)) this.val = ret; // save the string as a value.
-            this.commentBlock = str;
+            this.CommentBlock = str;
         }
 
         public Variable Clone()
@@ -38,12 +38,14 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             return cloned;
         }
 
-        //public bool IsNumeric()
-        //{
-        //    if()
-        //}
+        /// <summary>
+        /// Convert the value to a number. (The decimal separator is always '.', regardless of the regional settings of Windows.)
+        /// </summary>
+        private bool tryGetNumber(out double number)
+        {
+            return double.TryParse(this.valueBlock, NumberStyles.Float, CultureInfo.InvariantCulture, out number);
+        }
 
-        //private double val;
         /// <summary>
         /// Numeric value
         /// </summary>
@@ -51,13 +53,13 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         {
             get
             {
-                if (double.TryParse(this.valueBlock, out double ret)) return ret;
+                if (tryGetNumber(out double ret)) return ret;
                 else throw new InvalidCastException($"Existing saved values is a text type. It can not be referred to as a numerical value.({this.valueBlock})");
                
             }
             set
             {
-                if (double.TryParse(this.valueBlock, out double ret)) this.SetProperty(ref this.valueBlock, value.ToString());
+                if (tryGetNumber(out _)) this.SetProperty(ref this.valueBlock, value.ToString(CultureInfo.InvariantCulture));
                 else throw new InvalidCastException($"Existing saved values is a text type. It can not be set to a numerical value.({this.valueBlock})");
             }
         }
@@ -74,52 +76,64 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
         private string commentBlock;
         /// <summary>
-        /// all comment parts
+        /// all comment parts ("name|unit|min|max", and the connection status for the INPUTS)
         /// </summary>
+        /// <remarks>
+        /// This is the text written to the file. Change this to change the name, the unit, the minimum or the maximum value.
+        /// </remarks>
         public string CommentBlock
         {
             get { return this.commentBlock; }
-            set { this.SetProperty(ref this.commentBlock, value); }
+            set
+            {
+                this.SetProperty(ref this.commentBlock, value);
+
+                var parts = (value ?? "").Split('|');
+                this.Comment = parts[0].Trim();
+                this.Unit = parts.Length > 1 ? parts[1].Trim() : "";
+                this.Min = parts.Length > 2 ? parts[2].Trim() : "";
+                this.Max = parts.Length > 3 ? parts[3].Trim() : "";
+            }
         }
 
         private string comment;
         /// <summary>
-        /// Comment
+        /// Name of the variable (read from the <see cref="CommentBlock"/>)
         /// </summary>
         public string Comment
         {
             get { return this.comment; }
-            set { this.SetProperty(ref this.comment, value); }
+            private set { this.SetProperty(ref this.comment, value); }
         }
 
         private string unit;
         /// <summary>
-        /// Unit
+        /// Unit (read from the <see cref="CommentBlock"/>)
         /// </summary>
         public string Unit
         {
             get { return this.unit; }
-            set { this.SetProperty(ref this.unit, value); }
+            private set { this.SetProperty(ref this.unit, value); }
         }
 
         private string min;
         /// <summary>
-        /// Minimum value
+        /// Minimum value (read from the <see cref="CommentBlock"/>)
         /// </summary>
         public string Min
         {
             get { return this.min; }
-            set { this.SetProperty(ref this.min, value); }
+            private set { this.SetProperty(ref this.min, value); }
         }
 
         private string max;
         /// <summary>
-        /// Maximum value
+        /// Maximum value (read from the <see cref="CommentBlock"/>)
         /// </summary>
         public string Max
         {
             get { return this.max; }
-            set { this.SetProperty(ref this.max, value); }
+            private set { this.SetProperty(ref this.max, value); }
         }
 
         private string valueBlock;
@@ -138,9 +152,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <returns></returns>
         public bool IsText()
         {
-            if (double.TryParse(this.valueBlock, out double ret)) return false;
-            else return true;
-
+            return !tryGetNumber(out _);
         }
 
         /// <summary>
@@ -149,8 +161,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <returns></returns>
         public bool IsNumeric()
         {
-            if (double.TryParse(this.valueBlock, out double ret)) return true;
-            else return false;
+            return tryGetNumber(out _);
         }
     }
 }
