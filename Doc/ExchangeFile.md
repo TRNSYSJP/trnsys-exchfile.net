@@ -1,5 +1,7 @@
 # Exchange File の書式
 
+日本語 | [English](ExchangeFile.en.md)
+
 TRNSYS 18 の Simulation Studio が、プラグインとの間で設定値をやり取りするための中間ファイル（Exchange File）の書式をまとめたメモです。
 
 - 公式の仕様書ではありません。Simulation Studio が書き出したファイルと、読み戻したときの動作を調べた結果です。

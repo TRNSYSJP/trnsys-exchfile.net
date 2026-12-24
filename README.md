@@ -1,8 +1,10 @@
 # trnsys-exchfile.net
 
+日本語 | [English](README.en.md)
+
 TRNSYS 18 の Simulation Studio がプラグインとの間でやり取りする **Exchange File** を読み書きする .NET のライブラリと、そのサンプルアプリです。
 
-*A .NET library for reading and writing the Exchange Files that TRNSYS 18 Simulation Studio uses to communicate with plug-ins, with sample viewers. The documents are in Japanese.*
+*A .NET library for reading and writing the Exchange Files that TRNSYS 18 Simulation Studio uses to communicate with plug-ins, with sample viewers. See [README.en.md](README.en.md) for the English documentation.*
 
 > このプロジェクトは、TRNSYS の開発元による公式の製品ではありません。TRNSYS は含まれていません。
 >
