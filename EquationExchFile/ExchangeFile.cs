@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
@@ -47,7 +42,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
             get { return this.outputs; }
             set { this.SetProperty(ref this.outputs, value); }
         }
-
 
         private string filename;
         /// <summary>

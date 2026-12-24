@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.Generic;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
@@ -22,7 +19,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
         /// Raw string data from the Simulation Studio
         /// </summary>
         public List<string> Strings { get; set; }
-
 
         /// <summary>
         /// Section type

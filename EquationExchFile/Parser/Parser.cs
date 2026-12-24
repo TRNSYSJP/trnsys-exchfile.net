@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
@@ -37,8 +35,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                 }
                 section.Strings.Add(curLine);// adding the current line to the current section.
             }
-
-
 
             // Parsing the raw strings and generate RawDatum instances.
             foreach (var sec in sections)
@@ -75,7 +71,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                         // Number of variables
                         string[] strs2 = str.Split('!');
                         if (strs2.Length == 1) sec.RawData.Add(new RawDatum(strs2[0], null, null));
-                        else sec.RawData.Add(new RawDatum(null, strs2[0], strs2[1])); 
+                        else sec.RawData.Add(new RawDatum(null, strs2[0], strs2[1]));
                     }
                     else
                     {
@@ -86,8 +82,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                     }
                 }
             }
-
-
 
             // create new instances of exchange file classes.
             foreach (var sec in sections)
@@ -187,7 +181,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
             }
         }
 
-
         /// <summary>
         /// Initializing VariableSet instance using the Section data.
         /// </summary>
@@ -223,7 +216,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
                 if (statusText == "CONNECTED") status = EnumConnectionStatus.Connected;
                 else if (statusText == "NOTCONNECTED") status = EnumConnectionStatus.NotConnected;
                 else throw new InvalidDataException($"Can not parse connection status string({sec.RawData[i].Comment})");
-
 
                 var variable = new Variable(sec.RawData[i].VariableName, equ, comment, status);
                 valset.Variables.Add(variable);

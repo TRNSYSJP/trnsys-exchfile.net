@@ -1,16 +1,16 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
     public class Variable : ObservableObject
     {
-
-
-
+        /// <summary>
+        /// Constructor
+        /// </summary>
+        /// <param name="name">Variable name</param>
+        /// <param name="equ">Equation</param>
+        /// <param name="comment">Comment of the equation</param>
+        /// <param name="status">Connection status</param>
         public Variable(string name, string equ, string comment, EnumConnectionStatus status )
         {
             this.name = name;
@@ -38,19 +38,9 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
             set { this.SetProperty(ref this.equation, value); }
         }
 
-        //private string comment;
-        ///// <summary>
-        ///// Commnet
-        ///// </summary>
-        //public string Comment
-        //{
-        //    get { return this.comment; }
-        //    set { this.SetProperty(ref this.comment, value); }
-        //}
-
         private string comment;
         /// <summary>
-        /// Commnet
+        /// Comment
         /// </summary>
         public string Comment
         {

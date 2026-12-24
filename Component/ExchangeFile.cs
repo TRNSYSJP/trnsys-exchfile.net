@@ -1,10 +1,4 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
-using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -18,7 +12,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// </summary>
         public ExchangeFile()
         {
-           
+
         }
 
         private Header header;
@@ -74,7 +68,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
         private ExternalFiles externalFiles;
         /// <summary>
-        /// EXTERNAL_FILES seciton
+        /// EXTERNAL_FILES section
         /// </summary>
         public ExternalFiles ExternalFiles
         {
@@ -94,7 +88,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
 
         private Comments comments;
         /// <summary>
-        /// COMMENTS seciton
+        /// COMMENTS section
         /// </summary>
         public Comments Comments
         {

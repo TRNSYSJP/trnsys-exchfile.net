@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.IO;
-
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -13,14 +7,5 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
     /// </summary>
     public abstract class AbstractVariableSet : ObservableObject
     {
-
-        /// <summary>
-        /// コンストラクタ
-        /// </summary>
-        public AbstractVariableSet()
-        {
-            //this.variableItems = new List<Variable>();
-        }
-
     }
 }

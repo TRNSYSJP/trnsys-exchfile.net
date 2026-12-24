@@ -1,9 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -14,7 +11,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// Constructor
         /// </summary>
         /// <param name="val">Value</param>
-        /// <param name="str">Commnet block</param>
+        /// <param name="str">Comment block</param>
         public Variable(double val, string str)
         {
             this.valueBlock = val.ToString(CultureInfo.InvariantCulture); // save the value as a text.
@@ -55,7 +52,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             {
                 if (tryGetNumber(out double ret)) return ret;
                 else throw new InvalidCastException($"Existing saved values is a text type. It can not be referred to as a numerical value.({this.valueBlock})");
-               
+
             }
             set
             {
@@ -63,7 +60,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 else throw new InvalidCastException($"Existing saved values is a text type. It can not be set to a numerical value.({this.valueBlock})");
             }
         }
-
 
         /// <summary>
         /// Text value

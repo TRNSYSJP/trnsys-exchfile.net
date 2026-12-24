@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.ObjectModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
@@ -16,7 +12,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Equation
         {
             this.Comments = new ObservableCollection<string>();
         }
-
 
         private int unitNumber;
         /// <summary>

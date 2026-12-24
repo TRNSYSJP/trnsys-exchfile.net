@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -19,7 +14,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             this.Value = val;
             this.CommentBlock = str;
         }
-
 
         private string val;
         /// <summary>

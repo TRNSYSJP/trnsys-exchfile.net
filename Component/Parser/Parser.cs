@@ -2,9 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -56,7 +53,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 section.Strings.Add(curLine);// 生データをそのまま保存する
             }
 
-
             // Parsing the raw strings and generate RawDatum instances.
             foreach (var sec in sections)
             {
@@ -94,7 +90,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                         continue;
                     }
 
-                    // ths str has both of value and comment.
+                    // the str has both of value and comment.
                     var sep = findSeparator(sec.SectionType, str);
                     if (sep < 0) sec.RawData.Add(new RawDatum(str, null));
                     else sec.RawData.Add(new RawDatum(str.Substring(0, sep).TrimEnd(' '), str.Substring(sep + 1))); // the padding before the separator is not a part of the value.
@@ -156,7 +152,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                         exchangeFile.Outputs = new Outputs();
                         parseVariableSet(sec, exchangeFile.Outputs);
                         break;
-       
+
 
                     case EnumSection.EXTERNAL_FILES:
                         exchangeFile.ExternalFiles = new ExternalFiles();
@@ -177,7 +173,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                         throw new NotImplementedException("Unsupported section type");
                 }
             }
-
 
             // All of the sections are necessary to save the file.
             requireSection(exchangeFile.Header, "header line, \"[TypeNumber UnitNumber TypeName]\"");
@@ -263,8 +258,8 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <summary>
         /// Initializing StringSet instance with the Section data.
         /// </summary>
-        /// <param name="sec"></param>
-        /// <param name="strset"></param>
+        /// <param name="sec">Section</param>
+        /// <param name="strset">StringSet</param>
         private static void parseStringSet(Section sec, StringSet strset)
         {
             // number of ext files, special cards or comments.
@@ -321,13 +316,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         {
             using (StreamReader reader = new StreamReader(fname, ExchangeFileEncoding.Ansi))
             {
-                //string line = "";
-                //List<string> list = new List<string>();
-                //while ((line = reader.ReadLine()) != null)
-                //{
-                //    list.Add(line);
-                //}
-
                 var text = reader.ReadToEnd();
 
                 // The Simulation Studio writes CR+LF, but the file may have been converted to LF (by Git, an editor, etc.).

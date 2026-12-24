@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Qcd.TRNSYS.Studio.PlugIn.Component
+﻿namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
     /// <summary>
     /// raw data class

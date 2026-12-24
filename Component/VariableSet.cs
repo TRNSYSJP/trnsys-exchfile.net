@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
+﻿using System.Collections.ObjectModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -30,7 +26,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             get { return this.Cycles.Count; }
         }
 
-
         /// <summary>
         /// Number of variables
         /// </summary>
@@ -43,6 +38,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// Variables
         /// </summary>
         public ObservableCollection<Variable> Variables { get; set; }
-    
+
     }
 }

@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace Qcd.TRNSYS.Studio.PlugIn.Component
+﻿namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
     /// <summary>
-    /// Enumeration for setcions
+    /// Enumeration for sections
     /// </summary>
     internal enum EnumSection
     {

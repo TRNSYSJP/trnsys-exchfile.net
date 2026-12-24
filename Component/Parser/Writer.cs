@@ -2,9 +2,6 @@
 using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -42,7 +39,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 writeVariableSet(writer, exchfile.Derivatives, "DERIVATIVES");
                 writer.WriteLine("");
 
-
                 // EXTERNAL_FILES
                 writeStringSet_ext(writer, exchfile.ExternalFiles, "EXTERNAL_FILES");
 
@@ -52,10 +48,8 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
                 // COMMENTS
                 writeComments(writer, exchfile.Comments, "COMMENTS");
 
-
                 // OUTPUTS
                 writeVariableSet(writer, exchfile.Outputs, "OUTPUTS");
-                //writer.WriteLine("");
 
                 ExchangeFileEncoding.WriteAllText(fname, writer.ToString());
             }
@@ -90,7 +84,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             }
             writer.WriteLine("");
         }
-
 
         /// <summary>
         /// write StringSet data
@@ -163,7 +156,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             var str = concatenate(vals.NumberOfCycles, "[Number of cycles]");
             writer.WriteLine(str);
 
-            // [Number of variables]
+            // [CycleRepetition FirstVar LastVar]
             foreach (var cycle in vals.Cycles)
             {
                 str = concatenate(cycle.CycleRepetition, cycle.FirstVar, cycle.LastVar, "[CycleRepetition FirstVar LastVar]");
@@ -211,18 +204,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// <param name="text">Comment block</param>
         /// <returns></returns>
         private static string concatenate(int num, string text)
-        {
-            var str = string.Format(CultureInfo.InvariantCulture, "{0,-9} ! {1}", num, text.Trim());
-            return str;
-        }
-
-        /// <summary>
-        /// Concatenate the values and comment text.
-        /// </summary>
-        /// <param name="num">Double value</param>
-        /// <param name="text">Comment block</param>
-        /// <returns></returns>
-        private static string concatenate(double num, string text)
         {
             var str = string.Format(CultureInfo.InvariantCulture, "{0,-9} ! {1}", num, text.Trim());
             return str;

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -27,7 +23,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         /// </summary>
         public List<string> Strings { get; set; }
 
-        
+
         /// <summary>
         /// Section type
         /// </summary>

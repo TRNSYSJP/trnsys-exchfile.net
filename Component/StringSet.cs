@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.ObjectModel;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
@@ -37,7 +32,6 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             get { return this.strings; }
             set { this.SetProperty(ref this.strings, value); }
         }
-
 
     }
 }
