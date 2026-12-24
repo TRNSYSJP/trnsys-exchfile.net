@@ -44,6 +44,16 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         }
 
         /// <summary>
+        /// Change the value and notify all of the properties that refer to it.
+        /// </summary>
+        private void setValueBlock(string value)
+        {
+            if (!this.SetProperty(ref this.valueBlock, value, nameof(this.ValueBlock))) return;
+            this.OnPropertyChanged(nameof(this.Text));
+            this.OnPropertyChanged(nameof(this.Value));
+        }
+
+        /// <summary>
         /// Numeric value
         /// </summary>
         public double Value
@@ -56,7 +66,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
             }
             set
             {
-                if (tryGetNumber(out _)) this.SetProperty(ref this.valueBlock, value.ToString(CultureInfo.InvariantCulture));
+                if (tryGetNumber(out _)) setValueBlock(value.ToString(CultureInfo.InvariantCulture));
                 else throw new InvalidCastException($"Existing saved values is a text type. It can not be set to a numerical value.({this.valueBlock})");
             }
         }
@@ -67,7 +77,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         public string Text
         {
             get { return this.valueBlock; }
-            set { this.SetProperty(ref this.valueBlock, value); }
+            set { setValueBlock(value); }
         }
 
         private string commentBlock;
@@ -139,7 +149,7 @@ namespace Qcd.TRNSYS.Studio.PlugIn.Component
         public string ValueBlock
         {
             get { return this.valueBlock; }
-            set { this.SetProperty(ref this.valueBlock, value); }
+            set { setValueBlock(value); }
         }
 
         /// <summary>
