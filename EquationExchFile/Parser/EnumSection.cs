@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
-    public enum EnumSection
+    internal enum EnumSection
     {
         Header,
         INPUTS,

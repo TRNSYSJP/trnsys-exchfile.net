@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace Qcd.TRNSYS.Studio.PlugIn
+namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
     /// <summary>
     /// Enumeration for setcions
     /// </summary>
-    public enum EnumSection
+    internal enum EnumSection
     {
         Header,
         INPUTS,

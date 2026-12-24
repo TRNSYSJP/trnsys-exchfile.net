@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Qcd.TRNSYS.Studio.PlugIn.Equation
 {
-    public class RawDatum
+    internal class RawDatum
     {
 
         /// <summary>

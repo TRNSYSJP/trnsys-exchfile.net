@@ -4,12 +4,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Qcd.TRNSYS.Studio.PlugIn
+namespace Qcd.TRNSYS.Studio.PlugIn.Component
 {
     /// <summary>
     /// raw data class
     /// </summary>
-    public class RawDatum
+    internal class RawDatum
     {
 
         /// <summary>
