@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="EquationExchFile/EquationExchFile.csproj" />
+  <Project Path="EquationViewer/EquationViewer.csproj" DefaultStartup="true" />
+</Solution>

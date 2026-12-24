@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Component/ComponentExchFile.csproj" />
+  <Project Path="ComponentViewer/ComponentViewer.csproj" DefaultStartup="true" />
+</Solution>

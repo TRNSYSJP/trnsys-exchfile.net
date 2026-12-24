@@ -30,8 +30,8 @@ TRNSYS 18 の Simulation Studio がプラグインとの間でやり取りする
 ## ビルド
 
 ```
-dotnet build ComponentViewer.sln -c Release
-dotnet build EquationViewer.sln -c Release
+dotnet build ComponentViewer.slnx -c Release
+dotnet build EquationViewer.slnx -c Release
 ```
 
 ## 使い方
