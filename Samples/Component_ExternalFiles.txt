@@ -1,0 +1,38 @@
+! Sample Exchange File (external files, special cards and comments) for trnsys-exchfile.net
+! Type203 is a fictional component.
+
+203 4 Result Logger ! [TypeNumber UnitNumber TypeName]
+
+INPUTS
+0         ! [Number of cycles]
+1         ! [Number of variables]
+0         ! Value to be recorded|any|-Inf|+Inf|NotConnected
+
+PARAMETERS
+0         ! [Number of cycles]
+1         ! [Number of variables]
+40        ! Logical unit for the output file|-|30|+Inf
+
+DERIVATIVES
+0         ! [Number of cycles]
+0         ! [Number of variables]
+
+EXTERNAL_FILES
+2
+C:\Projects\Sample\schedule.csv ! Which file contains the schedule?
+C:\Projects\Sample\***.log ! Which file should the results be written to?
+
+SPECIAL_CARDS
+2
+"Room A"  !Title of the record (enclose in double quotes)
+"Finished!"!Message at the end (enclose in double quotes)
+
+COMMENTS
+3
+Records one value at every time step.
+
+Note! This text is free, so "!" and blank lines are kept.
+
+OUTPUTS
+0         ! [Number of cycles]
+0         ! [Number of variables]

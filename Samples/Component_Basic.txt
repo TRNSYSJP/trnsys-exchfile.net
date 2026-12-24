@@ -1,0 +1,36 @@
+! Sample Exchange File (component) for trnsys-exchfile.net
+! Type201 is a fictional component.
+
+201 2 Simple Heater ! [TypeNumber UnitNumber TypeName]
+
+INPUTS
+0         ! [Number of cycles]
+3         ! [Number of variables]
+15.0      ! Inlet water temperature|C|-Inf|+Inf|Connected
+120.      ! Inlet water flow rate|kg/hr|0|+Inf|Connected
+1         ! Heater control signal|-|0|1|NotConnected
+
+PARAMETERS
+0         ! [Number of cycles]
+2         ! [Number of variables]
+7200.     ! Rated heating capacity|kJ/hr|0|+Inf
+0.9       ! Heater efficiency|-|0|1
+
+DERIVATIVES
+0         ! [Number of cycles]
+0         ! [Number of variables]
+
+EXTERNAL_FILES
+0
+
+SPECIAL_CARDS
+0
+
+COMMENTS
+0
+
+OUTPUTS
+0         ! [Number of cycles]
+2         ! [Number of variables]
+15.0      ! Outlet water temperature|C|-Inf|+Inf
+0         ! Energy consumption|kJ/hr|0|+Inf

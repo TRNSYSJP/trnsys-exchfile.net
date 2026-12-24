@@ -1,0 +1,50 @@
+! Sample Exchange File (component with cycles) for trnsys-exchfile.net
+! Type202 is a fictional component.
+
+202 3 Three Rooms ! [TypeNumber UnitNumber TypeName]
+
+INPUTS
+1         ! [Number of cycles]
+3 1 1     ! [CycleRepetition FirstVar LastVar]
+4         ! [Number of variables]
+5.0       ! Outdoor temperature|C|-Inf|+Inf|Connected
+0         ! Heat gain of room-1|kJ/hr|-Inf|+Inf|NotConnected
+0         ! Heat gain of room-2|kJ/hr|-Inf|+Inf|NotConnected
+0         ! Heat gain of room-3|kJ/hr|-Inf|+Inf|NotConnected
+
+PARAMETERS
+1         ! [Number of cycles]
+3 1 2     ! [CycleRepetition FirstVar LastVar]
+7         ! [Number of variables]
+3         ! Number of rooms|-|1|10
+30.       ! Volume of room-1|m^3|0|+Inf
+200.      ! Heat loss coefficient of room-1|kJ/hr.K|0|+Inf
+45.       ! Volume of room-2|m^3|0|+Inf
+260.      ! Heat loss coefficient of room-2|kJ/hr.K|0|+Inf
+60.       ! Volume of room-3|m^3|0|+Inf
+310.      ! Heat loss coefficient of room-3|kJ/hr.K|0|+Inf
+
+DERIVATIVES
+1         ! [Number of cycles]
+3 0 0     ! [CycleRepetition FirstVar LastVar]
+3         ! [Number of variables]
+20.0      ! Initial temperature of room-1|C|-Inf|+Inf
+20.0      ! Initial temperature of room-2|C|-Inf|+Inf
+18.0      ! Initial temperature of room-3|C|-Inf|+Inf
+
+EXTERNAL_FILES
+0
+
+SPECIAL_CARDS
+0
+
+COMMENTS
+0
+
+OUTPUTS
+1         ! [Number of cycles]
+3 0 0     ! [CycleRepetition FirstVar LastVar]
+3         ! [Number of variables]
+20.0      ! Temperature of room-1|C|-Inf|+Inf
+20.0      ! Temperature of room-2|C|-Inf|+Inf
+18.0      ! Temperature of room-3|C|-Inf|+Inf

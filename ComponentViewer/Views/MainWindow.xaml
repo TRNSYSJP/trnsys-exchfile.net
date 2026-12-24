@@ -1,0 +1,114 @@
+﻿<Window x:Class="ComponentViewer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ComponentViewer"
+        mc:Ignorable="d"
+        Title="Component Viewer" Height="350" Width="560" MinWidth="560" MinHeight="350" Closing="Window_Closing">
+    <Grid>
+
+        <TabControl Margin="10,10,10,12" RenderTransformOrigin="0.5,0.5">
+
+            <TabItem Header="Type" >
+                <Grid  Background="#FFE5E5E5">
+                    <StackPanel Orientation="Vertical" Margin="10">
+                        <StackPanel Orientation="Horizontal">
+                            <Label Content="Exchange File :" />
+                            <Label Content="{Binding ExchangeFile.Filename}" />
+                        </StackPanel>
+                        <StackPanel Height="33" VerticalAlignment="Top" Orientation="Horizontal" HorizontalAlignment="Left" Width="493">
+                            <Label Content="Name : " />
+                            <Label Content="{Binding ExchangeFile.Header.TypeName}"  />
+                            <Label Content="No : " />
+                            <Label Content="{Binding  ExchangeFile.Header.TypeNumber}"/>
+                            <Label Content="Unit : " />
+                            <Label Content="{Binding  ExchangeFile.Header.UnitNumber}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Paramter">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Parameters.Variables}" Margin="10" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Input">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Inputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Output">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Outputs.Variables}" Margin="10" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Derivative">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Derivatives.Variables}" Margin="10" AutoGenerateColumns="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Name" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=ValueBlock}" Header="Value"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Unit}" Header="Unit" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Min}" Header="Min" IsReadOnly="True"></DataGridTextColumn>
+                            <DataGridTextColumn Binding="{Binding Path=Max}" Header="Max" IsReadOnly="True"></DataGridTextColumn>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Special Cards">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.SpecialCards.StringVariables}" Margin="10" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="Auto" Binding="{Binding CommentBlock}" Header="Comment" />
+                            <DataGridTextColumn Width="Auto" Binding="{Binding Value}" Header="Value" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="External Files">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.ExternalFiles.StringVariables}" Margin="10" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="Auto" Binding="{Binding CommentBlock}" Header="Comment" />
+                            <DataGridTextColumn Width="Auto" Binding="{Binding Value}" Header="Value" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            <TabItem Header="Comment">
+                <Grid Background="#FFE5E5E5">
+                    <DataGrid ItemsSource="{Binding ExchangeFile.Comments.StringVariables}" Margin="10" AutoGenerateColumns="False" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Width="Auto" Binding="{Binding Value}" Header="Comments" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

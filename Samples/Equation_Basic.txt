@@ -1,0 +1,15 @@
+! Sample Exchange File (equation) for trnsys-exchfile.net
+! The names and the equations are examples.
+
+7 Heating Schedule! [UnitNumber TypeName]
+
+INPUTS
+2
+|Tout!Connected
+|Troom!NotConnected
+
+OUTPUTS
+3
+mod(TIME,24)!Hour of the day|HOD!NotConnected
+and(ge(HOD,7),lt(HOD,22))|DAYTIME!NotConnected
+and(DAYTIME,lt(Troom,20))!On if the room is cold in the daytime|HEATER!Connected

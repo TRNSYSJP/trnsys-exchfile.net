@@ -1,0 +1,2 @@
+# The Simulation Studio writes the Exchange Files with CR+LF.
+Samples/*.txt text eol=crlf

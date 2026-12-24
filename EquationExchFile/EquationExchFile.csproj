@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- ComponentExchFile と同じく、UI に依存しないため net10.0 とする（トリミング・AOT の警告を出さない） -->
+    <TargetFramework>net10.0</TargetFramework>
+    <IsAotCompatible>true</IsAotCompatible>
+    <RootNamespace>Qcd.TRNSYS.Studio.PlugIn.Equation</RootNamespace>
+    <Company>quattro corporate design Co., Ltd.</Company>
+    <Copyright>Copyright © 2018-2026 quattro corporate design Co., Ltd.</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+</Project>

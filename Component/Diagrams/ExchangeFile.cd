@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.ExchangeFile">
+    <Position X="1.5" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>BAAgAARAIAAAQCAAAAAAAAACEAAAAhAAAIAAAASAIAA=</HashCode>
+      <FileName>ExchangeFile.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Header">
+    <Position X="3.75" Y="3.5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAAAACAAAAAkAAAABAAAAAAAAAAAABAAAAAQAAAAIAA=</HashCode>
+      <FileName>Header.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.VariableSet">
+    <Position X="6" Y="3.5" Width="2" />
+    <AssociationLine Name="Variables" Type="Qcd.TRNSYS.Studio.PlugIn.Component.Variable" FixedToPoint="true">
+      <Path>
+        <Point X="7" Y="5.377" />
+        <Point X="7" Y="6.733" />
+        <Point X="9.5" Y="6.733" />
+      </Path>
+    </AssociationLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAACAAAAAAAAAAAAAAAAAAgAAACQAAAAAAAA=</HashCode>
+      <FileName>VariableSet.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="Cycles" />
+      <Property Name="Variables" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.StringSet">
+    <Position X="12.75" Y="3.5" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAIAQAAAAAAABAAAAAA=</HashCode>
+      <FileName>StringSet.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsCollectionAssociation>
+      <Property Name="StringVariables" />
+    </ShowAsCollectionAssociation>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Variable">
+    <Position X="9.5" Y="5.75" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAQCEAAEABAwAAAAMAAAAAAAQAAAAEAAgAAgCIAAAAg=</HashCode>
+      <FileName>Variable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Cycle">
+    <Position X="9.5" Y="3.75" Width="1.75" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>CAAAAAAAAAAAAAAAAAIAIAACACAAAAAAAAAAAAgAAAA=</HashCode>
+      <FileName>Cycle.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.StringVariable">
+    <Position X="16" Y="5" Width="1.5" />
+    <Compartments>
+      <Compartment Name="Fields" Collapsed="true" />
+    </Compartments>
+    <TypeIdentifier>
+      <HashCode>AAQAAIAAAAAAAAAAAAAAAAAAQAAAAAAAAAAgAAAAAAA=</HashCode>
+      <FileName>StringVariable.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.AbstractVariableSet" Collapsed="true">
+    <Position X="7.5" Y="1" Width="2.25" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>AbstractVariableSet.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Inputs" Collapsed="true">
+    <Position X="3.75" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Inputs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Parameters" Collapsed="true">
+    <Position X="5.5" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Parameters.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Derivatives" Collapsed="true">
+    <Position X="7.25" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Derivatives.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Outputs" Collapsed="true">
+    <Position X="9" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Outputs.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.ExternalFiles" Collapsed="true">
+    <Position X="11.5" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>ExternalFiles.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.SpecialCards" Collapsed="true">
+    <Position X="13.25" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>SpecialCards.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Qcd.TRNSYS.Studio.PlugIn.Component.Comments" Collapsed="true">
+    <Position X="15" Y="10" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Comments.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Yu Gothic UI" Size="9" />
+</ClassDiagram>
